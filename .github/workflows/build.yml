@@ -3,7 +3,8 @@ name: Build Split Screen Launcher APK
 on:
   push:
     paths:
-      - 'project.zip'
+      - '*.zip'
+      - '**/*.zip'
   workflow_dispatch:
 
 permissions:
@@ -16,8 +17,18 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Extract project.zip automatically
-        run: unzip -o project.zip -d .
+      - name: Extract uploaded zip (any filename)
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No .zip file found in the repo root."
+            exit 1
+          fi
+          for z in "${zips[@]}"; do
+            echo "Extracting: $z"
+            unzip -o "$z" -d .
+          done
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
