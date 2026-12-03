@@ -26,7 +26,8 @@ jobs:
           java-version: '17'
 
       - name: Accept Android SDK licenses
-        uses: android-actions/setup-android@v3
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
